@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A clean, modern, responsive static HTML template." />
+  <title>Acme — Modern Static Page</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%2300b3ff'/%3E%3Ctext x='50' y='58' font-size='48' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E"/>
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #111827;
+      --muted: #9aa4b2;
+      --text: #e5e7eb;
+      --brand: #60a5fa;
+      --brand-2: #34d399;
+      --ring: rgba(100,150,255,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 18px;
+      --maxw: 1150px;
+      --grad: radial-gradient(1200px 600px at 10% -10%, rgba(96,165,250,.25), transparent 55%),
+              radial-gradient(1200px 600px at 90% 10%, rgba(52,211,153,.2), transparent 55%);
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#f8fafc;--panel:#ffffff;--muted:#64748b;--text:#0f172a;--shadow:0 12px 32px rgba(2,6,23,.08)}
+      .hero h1{color:#0f172a}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, 'Helvetica Neue', Arial, 'Apple Color Emoji','Segoe UI Emoji'}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin-inline:auto;padding: clamp(16px, 3vw, 28px)}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:50;background:rgba(17,24,39,.6);backdrop-filter:saturate(150%) blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-weight:800}
+    .links{display:flex;gap:18px;align-items:center}
+    .links a{padding:8px 12px;border-radius:12px}
+    .links a:hover{background:rgba(255,255,255,.08)}
+    .cta{padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#041021;font-weight:700;box-shadow:var(--shadow)}
+
+    /* Mobile nav */
+    .burger{display:none;cursor:pointer;border:1px solid rgba(255,255,255,.12);padding:8px 10px;border-radius:12px}
+    @media (max-width: 860px){
+      .links{display:none}
+      .burger{display:inline-flex}
+      .mobile-panel{display:none}
+      .mobile-panel.open{display:block;background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-top:12px}
+      .mobile-panel a{display:block;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+      .mobile-panel a:last-child{border-bottom:none}
+    }
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate;background:var(--grad)}
+    .hero-inner{display:grid;grid-template-columns: 1.2fr 1fr;align-items:center;gap:36px;padding-block: clamp(40px, 8vw, 120px)}
+    .hero h1{font-size:clamp(32px, 6vw, 56px);line-height:1.05;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 26px;font-size:clamp(16px,2.2vw,18px)}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);backdrop-filter: blur(2px)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none;color:#041021;font-weight:800}
+
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .mock{aspect-ratio: 16/10;border-radius:14px;background:
+      radial-gradient(220px 120px at 20% 25%, rgba(255,255,255,.06), transparent 60%),
+      radial-gradient(220px 120px at 80% 65%, rgba(255,255,255,.06), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border:1px dashed rgba(255,255,255,.12)
+    }
+
+    /* Features */
+    .section{padding-block: clamp(40px, 8vw, 100px)}
+    .section h2{font-size:clamp(24px, 4vw, 36px);margin:0 0 10px}
+    .section p.lead{color:var(--muted);margin:0 0 28px}
+    .grid{display:grid;grid-template-columns: repeat(3, 1fr);gap:18px}
+    @media (max-width: 960px){.hero-inner{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 600px){.grid{grid-template-columns:1fr}}
+    .feature{padding:18px}
+    .feature h3{margin:8px 0 6px}
+    .kpi{display:flex;gap:14px;align-items:center;margin-top:10px}
+    .kpi b{font-size:22px}
+
+    /* Testimonials */
+    .quotes{display:grid;grid-template-columns: repeat(3, 1fr);gap:18px}
+    @media (max-width: 960px){.quotes{grid-template-columns:1fr 1fr}}
+    @media (max-width: 600px){.quotes{grid-template-columns:1fr}}
+    .quote{padding:18px}
+    .quote p{margin:0 0 12px}
+    .quote .who{display:flex;align-items:center;gap:10px;color:var(--muted)}
+
+    /* Footer */
+    .footer{border-top:1px solid rgba(255,255,255,.08);padding-block:28px;color:var(--muted)}
+    .footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+    .footer a{color:inherit}
+    @media (max-width: 960px){.footer .cols{grid-template-columns:1fr 1fr}}
+    @media (max-width: 600px){.footer .cols{grid-template-columns:1fr}}
+
+    /* Small polish */
+    .ring:focus-visible{outline: none; box-shadow: 0 0 0 6px var(--ring)}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(96,165,250,.15);border:1px solid rgba(96,165,250,.35);color:#cfe6ff;font-weight:600;font-size:12px}
+    .eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700;font-size:12px}
+    .note{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Go to home">
+        <span class="brand-logo">A</span>
+        <span>Acme</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#customers">Customers</a>
+        <a href="#contact">Contact</a>
+        <a class="cta ring" href="#get-started">Get Started</a>
+      </nav>
+      <button class="burger ring" aria-label="Open menu" onclick="document.querySelector('.mobile-panel').classList.toggle('open')">☰</button>
+    </div>
+    <div class="container mobile-panel" role="dialog" aria-modal="false" aria-label="Mobile navigation">
+      <a href="#features" onclick="this.closest('.mobile-panel').classList.remove('open')">Features</a>
+      <a href="#customers" onclick="this.closest('.mobile-panel').classList.remove('open')">Customers</a>
+      <a href="#contact" onclick="this.closest('.mobile-panel').classList.remove('open')">Contact</a>
+      <a class="cta" href="#get-started" onclick="this.closest('.mobile-panel').classList.remove('open')">Get Started</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="badge">New</span>
+        <h1>Build beautiful static sites — fast.</h1>
+        <p>Ship a stunning landing page in minutes. Clean HTML, modern CSS, zero dependencies. Copy, tweak, publish.</p>
+        <div class="actions">
+          <a class="btn primary ring" href="#get-started">Start Free</a>
+          <a class="btn ring" href="#features">Explore Features</a>
+        </div>
+        <p class="note">No frameworks. No build step. Just HTML & CSS.</p>
+      </div>
+      <div class="card mock" aria-label="Product mockup illustration"></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <p class="eyebrow">Why Acme</p>
+      <h2>Everything you need, in one file.</h2>
+      <p class="lead">A minimal, accessible starter with responsive layout, sticky header, mobile nav, and polished styles.
+      </p>
+
+      <div class="grid">
+        <article class="card feature">
+          <h3>Responsive by default</h3>
+          <p>Grid-based layout that adapts elegantly from mobile to desktop.</p>
+          <div class="kpi"><b>100%</b> <span class="muted">fluid width</span></div>
+        </article>
+        <article class="card feature">
+          <h3>Accessible & semantic</h3>
+          <p>Landmarks, focus rings, and a color system tuned for contrast.</p>
+          <div class="kpi"><b>AA</b> <span class="muted">contrast targets</span></div>
+        </article>
+        <article class="card feature">
+          <h3>Zero dependencies</h3>
+          <p>No frameworks or external CSS. Works anywhere, loads instantly.</p>
+          <div class="kpi"><b>&lt; 8KB</b> <span class="muted">CSS (inline)</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="customers" class="section" aria-label="Customer testimonials">
+    <div class="container">
+      <h2>Loved by makers</h2>
+      <p class="lead">Teams use this template to kickstart campaigns, validate ideas, and impress clients.</p>
+      <div class="quotes">
+        <figure class="card quote">
+          <p>“The fastest way I’ve launched a site. Clean code and gorgeous defaults.”</p>
+          <figcaption class="who">— Alex P., Product Designer</figcaption>
+        </figure>
+        <figure class="card quote">
+          <p>“Zero bloat, maximum polish. Swapped the copy and we were live.”</p>
+          <figcaption class="who">— Priya R., Startup Founder</figcaption>
+        </figure>
+        <figure class="card quote">
+          <p>“Accessibility baked in. My clients noticed the quality right away.”</p>
+          <figcaption class="who">— Daniel K., Front‑end Dev</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="get-started" class="section" aria-label="Call to action">
+    <div class="container">
+      <div class="card" style="padding:22px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:18px">
+        <div>
+          <h2>Ready to launch?</h2>
+          <p class="lead">Drop this file on any static host (GitHub Pages, Netlify, Vercel, S3) and you’re done.</p>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:end;flex-wrap:wrap">
+          <a class="btn primary ring" href="#">Download</a>
+          <a class="btn ring" href="#contact">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section" aria-label="Contact form">
+    <div class="container">
+      <h2>Say hello</h2>
+      <p class="lead">Have questions or want a custom version? Send a message.</p>
+      <form class="card" style="padding:18px;display:grid;gap:12px;max-width:720px">
+        <label> Name
+          <input class="ring" type="text" name="name" placeholder="Your name" required
+            style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:inherit" />
+        </label>
+        <label> Email
+          <input class="ring" type="email" name="email" placeholder="you@example.com" required
+            style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:inherit" />
+        </label>
+        <label> Message
+          <textarea class="ring" name="message" placeholder="How can we help?" rows="4" required
+            style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.02);color:inherit"></textarea>
+        </label>
+        <div>
+          <button class="btn primary ring" type="submit">Send Message</button>
+          <span class="note">This demo form does not submit.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container cols">
+      <div>
+        <div class="brand"><span class="brand-logo">A</span>Acme</div>
+        <p class="note">© <span id="y"></span> Acme Inc. All rights reserved.</p>
+      </div>
+      <div>
+        <b>Product</b>
+        <div><a href="#features">Overview</a></div>
+        <div><a href="#customers">Customers</a></div>
+        <div><a href="#get-started">Pricing</a></div>
+      </div>
+      <div>
+        <b>Company</b>
+        <div><a href="#">About</a></div>
+        <div><a href="#">Careers</a></div>
+        <div><a href="#">Press</a></div>
+      </div>
+      <div>
+        <b>Resources</b>
+        <div><a href="#">Docs</a></div>
+        <div><a href="#">Support</a></div>
+        <div><a href="#">Status</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Update copyright year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
